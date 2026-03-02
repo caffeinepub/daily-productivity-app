@@ -1,0 +1,63 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Add Internet Identity Sign-Up and Authentication Flow",
+  "requirements": [
+    {
+      "id": "REQ-12",
+      "summary": "Add Internet Identity-based sign-up and login flow with a dedicated landing/sign-in screen for unauthenticated users and a sign-out button in the sidebar for authenticated users",
+      "acceptanceCriteria": [
+        "Unauthenticated users see a sign-in/sign-up landing screen and cannot access app pages (Dashboard, Schedule, Streak, Timer).",
+        "The landing screen has a prominent 'Sign In / Sign Up with Internet Identity' button that initiates the Internet Identity flow.",
+        "After successful login, the user is redirected to the Dashboard and the full app is accessible.",
+        "A 'Sign Out' button is visible in the sidebar for authenticated users.",
+        "Clicking 'Sign Out' logs the user out and returns them to the landing/sign-in screen.",
+        "The landing/sign-in screen matches the app's existing premium dark-mode theme (glassmorphism cards, gold accents, navy background)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/AuthLandingPage.tsx",
+          "operation": "create",
+          "description": "Create a landing/sign-in screen component for unauthenticated users. Display a centered glassmorphism card with the app logo (use workspace file path frontend/public/assets/generated/dayflow-logo.dim_128x128.png), app name 'Daily Productivity App', a tagline, and a prominent 'Sign In / Sign Up with Internet Identity' button. Use the authorization component's login pattern: import useInternetIdentity hook, call login() on button click, handle loginStatus states ('logging-in', etc.), and show appropriate button text/disabled state. Style with gold accents on navy background matching the existing theme. Verify the authorization component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/ProfileSetupModal.tsx",
+          "operation": "create",
+          "description": "Create a modal component for first-time user profile setup. Use the authorization component to call getCallerUserProfile() on mount to check if profile exists, and display a dialog asking for the user's name if profile is null. Include a form with a name input field and a submit button that calls saveCallerUserProfile(profile) with the entered name. Show loading states during submission. Prevent closing the modal until the profile is saved. Use existing shadcn/ui Dialog components for modal structure and match the glassmorphism card styling. Follow the authorization component's pattern for preventing profile setup modal flash by checking isFetched state. Verify the authorization component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "modify",
+          "description": "Add a 'Sign Out' button to the sidebar navigation for authenticated users. Import useInternetIdentity and useQueryClient, check if identity exists to show the button, and on click call clear() followed by queryClient.clear() to log out and clear cached data. Position the button at the bottom of the sidebar below the existing nav links. Style it to match the sidebar theme with red/destructive color variant on hover. Verify the authorization component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap the existing router and app content with authentication gating logic. Import useInternetIdentity hook to access identity and loginStatus. When identity is null and loginStatus is not 'logging-in', render the AuthLandingPage component instead of the router. When authenticated (identity exists), render the ProfileSetupModal component followed by the existing Layout/router structure. Ensure all app pages (Dashboard, Schedule, Streak, Timer) are only accessible when authenticated. Do not modify the providers (ThemeProvider, TimerProvider, QueryClientProvider, InternetIdentityProvider) as these must remain at the top level."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Gate all backend canister calls so they are only made when a valid Internet Identity principal is available, ensuring each call is scoped to the authenticated user's principal",
+      "acceptanceCriteria": [
+        "No backend calls are initiated until the user is authenticated.",
+        "All data-fetching React Query hooks check for an authenticated actor before executing.",
+        "Each user's tasks and streak data are isolated by their Internet Identity principal.",
+        "If the session expires, the app gracefully shows the sign-in screen rather than erroring."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Update all React Query hooks (useGetTasks, useGetStreakData, useGetDailyQuote, useCreateTask, useUpdateTask, useDeleteTask, useMarkTaskComplete, useRecordActivity) to check for an authenticated actor before executing queries or mutations. Import the useActor hook and check both actor and isFetching states. Set enabled: !!actor && !isFetching for all useQuery calls to prevent execution when actor is unavailable. For mutations, add early return or error handling if actor is null. This ensures all backend calls are gated by authentication and scoped to the user's principal automatically via the actor. Follow the existing patterns in useActor.ts for actor dependency checking."
+        },
+        {
+          "path": "frontend/src/hooks/useGetCallerUserProfile.ts",
+          "operation": "create",
+          "description": "Create a custom React Query hook for fetching the current user's profile using getCallerUserProfile(). Follow the authorization component's pattern for preventing profile setup modal flash: import useActor and useQuery, set queryKey to ['currentUserProfile'], enable only when actor is available and not fetching, return custom state with isLoading that combines actorFetching and query.isLoading, and isFetched that checks both actor and query.isFetched. Set retry: false to prevent unnecessary retries. This hook will be used by ProfileSetupModal to determine if the user needs to set up their profile. Verify the authorization component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}

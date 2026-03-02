@@ -1,0 +1,46 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-add-an-internet-identity-based-sign-up-and-login-flow-to-the-app-when-a-user-is-not-authenticated-display-a-dedicated-landing-sign-in-screen-instead-of-the-main-app-with-an-sign-in-sign-up-with-internet-identity-button-that-triggers-the-internet-identity-authentication-flow-on-successful-authentication-redirect-the-user-to-the-dashboard-add-a-sign-out-button-in-the-sidebar-so-authenticated-users-can-log-out",
+      "featureTitle": "Add an Internet Identity-based sign-up and login flow to the app. When a user is not authenticated, display a dedicated landing/sign-in screen (instead of the main app) with an 'Sign In / Sign Up with Internet Identity' button that triggers the Internet Identity authentication flow. On successful authentication, redirect the user to the Dashboard. Add a 'Sign Out' button in the sidebar so authenticated users can log out.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/AuthLandingPage.tsx",
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/components/ProfileSetupModal.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-12"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-gate-all-backend-canister-calls-gettasks-createtask-updatetask-deletetask-marktaskcomplete-getstreakdata-recordactivity-getdailyquote-so-they-are-only-made-when-a-valid-internet-identity-principal-is-available-each-call-must-be-scoped-to-the-authenticated-user-s-principal-so-users-only-access-their-own-data",
+      "featureTitle": "Gate all backend canister calls (getTasks, createTask, updateTask, deleteTask, markTaskComplete, getStreakData, recordActivity, getDailyQuote) so they are only made when a valid Internet Identity principal is available. Each call must be scoped to the authenticated user's principal so users only access their own data.",
+      "files": [
+        "frontend/src/hooks/useGetCallerUserProfile.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-13"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

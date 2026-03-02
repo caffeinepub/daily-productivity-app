@@ -1,0 +1,168 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "A daily productivity app featuring daily schedule management, reminders, daily streaks, task completion tracking, motivational quotes, and a timer — all with a best-in-class UI.",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-build-a-daily-schedule-view-in-the-frontend-display-tasks-for-the-selected-date-grouped-by-time-slots-morning-afternoon-evening-all-day-each-task-card-shows-title-scheduled-time-description-and-a-checkbox-to-mark-complete-allow-switching-between-dates-using-a-date-picker-allow-creating-editing-and-deleting-tasks-via-a-modal-form",
+      "title": "Build a Daily Schedule view in the frontend. Display tasks for the selected date grouped by time slots (Morning, Afternoon, Evening, All-day). Each task card shows title, scheduled time, description, and a checkbox to mark complete. Allow switching between dates using a date picker. Allow creating, editing, and deleting tasks via a modal form.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-reminders-feature-in-the-frontend-for-tasks-with-reminderenabled-set-to-true-and-a-scheduledtime-display-an-in-app-toast-notification-alert-when-the-current-browser-time-matches-the-scheduled-task-time-within-a-1-minute-window-use-a-polling-interval-every-30-seconds-to-check-for-due-reminders-display-a-persistent-reminder-bell-icon-in-the-header-showing-count-of-upcoming-reminders-for-today",
+      "title": "Build a Reminders feature in the frontend. For tasks with reminderEnabled set to true and a scheduledTime, display an in-app toast/notification alert when the current browser time matches the scheduled task time (within a 1-minute window). Use a polling interval (every 30 seconds) to check for due reminders. Display a persistent reminder bell icon in the header showing count of upcoming reminders for today.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-streak-dashboard-section-in-the-frontend-display-the-current-streak-prominently-with-a-fire-flame-icon-the-longest-streak-and-total-active-days-show-a-7-day-mini-calendar-heatmap-indicating-which-of-the-past-7-days-had-completed-tasks-animate-the-streak-counter-when-it-increments",
+      "title": "Build a Streak Dashboard section in the frontend. Display the current streak prominently with a fire/flame icon, the longest streak, and total active days. Show a 7-day mini calendar heatmap indicating which of the past 7 days had completed tasks. Animate the streak counter when it increments.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-task-completion-tracker-in-the-frontend-show-today-s-progress-as-a-circular-progress-ring-e-g-5-of-8-tasks-done-with-percentage-below-it-list-completed-tasks-with-a-strikethrough-style-and-a-checkmark-show-a-celebratory-animation-confetti-or-pulse-when-all-tasks-for-the-day-are-completed",
+      "title": "Build a Task Completion Tracker in the frontend. Show today's progress as a circular progress ring (e.g., '5 of 8 tasks done') with percentage. Below it, list completed tasks with a strikethrough style and a checkmark. Show a celebratory animation (confetti or pulse) when all tasks for the day are completed.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-daily-motivational-quote-card-in-the-frontend-fetch-and-display-today-s-quote-prominently-at-the-top-of-the-dashboard-with-the-author-name-the-card-should-have-a-distinct-visual-treatment-decorative-quotation-marks-subtle-background-include-a-copy-quote-button",
+      "title": "Build a Daily Motivational Quote card in the frontend. Fetch and display today's quote prominently at the top of the dashboard with the author name. The card should have a distinct visual treatment (decorative quotation marks, subtle background). Include a 'Copy quote' button.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-timer-component-in-the-frontend-support-three-modes-pomodoro-25-min-work-5-min-break-custom-countdown-user-set-minutes-and-seconds-and-stopwatch-count-up-display-a-large-circular-countdown-count-up-display-provide-start-pause-and-reset-controls-play-a-subtle-audio-chime-when-the-countdown-reaches-zero-the-timer-should-be-accessible-from-a-dedicated-tab-and-also-as-a-floating-mini-widget-that-can-be-minimized",
+      "title": "Build a Timer component in the frontend. Support three modes: Pomodoro (25 min work / 5 min break), Custom countdown (user-set minutes and seconds), and Stopwatch (count up). Display a large circular countdown/count-up display. Provide Start, Pause, and Reset controls. Play a subtle audio chime when the countdown reaches zero. The timer should be accessible from a dedicated tab and also as a floating mini-widget that can be minimized.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-design-and-apply-a-premium-dark-mode-first-visual-theme-across-the-entire-app-use-a-deep-charcoal-midnight-navy-background-palette-with-vibrant-amber-gold-accents-for-ctas-and-highlights-use-a-clean-sans-serif-font-pairing-large-bold-headings-readable-body-apply-glassmorphism-card-styles-frosted-glass-effect-with-subtle-borders-include-smooth-micro-animations-on-interactions-hover-lifts-completion-checkmarks-streak-fire-pulse-the-layout-should-use-a-left-sidebar-navigation-for-main-sections-dashboard-schedule-streak-timer-with-a-main-content-area",
+      "title": "Design and apply a premium dark-mode-first visual theme across the entire app. Use a deep charcoal/midnight navy background palette with vibrant amber/gold accents for CTAs and highlights. Use a clean sans-serif font pairing (large bold headings, readable body). Apply glassmorphism card styles (frosted glass effect with subtle borders). Include smooth micro-animations on interactions (hover lifts, completion checkmarks, streak fire pulse). The layout should use a left sidebar navigation for main sections (Dashboard, Schedule, Streak, Timer) with a main content area.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-render-the-generated-hero-background-image-and-app-logo-as-static-assets-from-frontend-public-assets-generated-use-the-hero-background-on-the-dashboard-landing-area-and-the-logo-in-the-sidebar-header",
+      "title": "Render the generated hero background image and app logo as static assets from frontend/public/assets/generated. Use the hero background on the dashboard landing area and the logo in the sidebar header.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-internet-identity-based-sign-up-and-login-flow-to-the-app-when-a-user-is-not-authenticated-display-a-dedicated-landing-sign-in-screen-instead-of-the-main-app-with-an-sign-in-sign-up-with-internet-identity-button-that-triggers-the-internet-identity-authentication-flow-on-successful-authentication-redirect-the-user-to-the-dashboard-add-a-sign-out-button-in-the-sidebar-so-authenticated-users-can-log-out",
+      "title": "Add an Internet Identity-based sign-up and login flow to the app. When a user is not authenticated, display a dedicated landing/sign-in screen (instead of the main app) with an 'Sign In / Sign Up with Internet Identity' button that triggers the Internet Identity authentication flow. On successful authentication, redirect the user to the Dashboard. Add a 'Sign Out' button in the sidebar so authenticated users can log out.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-gate-all-backend-canister-calls-gettasks-createtask-updatetask-deletetask-marktaskcomplete-getstreakdata-recordactivity-getdailyquote-so-they-are-only-made-when-a-valid-internet-identity-principal-is-available-each-call-must-be-scoped-to-the-authenticated-user-s-principal-so-users-only-access-their-own-data",
+      "title": "Gate all backend canister calls (getTasks, createTask, updateTask, deleteTask, markTaskComplete, getStreakData, recordActivity, getDailyQuote) so they are only made when a valid Internet Identity principal is available. Each call must be scoped to the authenticated user's principal so users only access their own data.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Daily schedule management",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Reminders/notifications for tasks",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Daily streak tracking",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Task completion tracking",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Daily motivational quotes display",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Timer functionality",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Best-in-class UI design",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Implement a backend data model and API for daily tasks/schedule entries. Each task must have: id, title, description, scheduledTime (ISO string), isCompleted (bool), reminderEnabled (bool), createdAt timestamp, and date (YYYY-MM-DD). Expose CRUD operations: createTask, getTasks (by date), updateTask, deleteTask, and markTaskComplete.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Implement a backend daily streak system. Track each user's activity by calendar date. When at least one task is completed on a given day, that day is marked active. Calculate the current streak (consecutive active days up to today), the longest streak ever, and total days active. Expose: recordActivity (called on task completion), getStreakData returning { currentStreak, longestStreak, totalDaysActive, lastActiveDate }.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Store a curated list of at least 20 daily motivational quotes in the backend. Expose a getDailyQuote endpoint that deterministically returns one quote per calendar day (same quote all day, rotates daily).",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Add user sign up (registration) functionality to the app",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Daily Productivity App",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

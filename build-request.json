@@ -1,0 +1,63 @@
+{
+  "kind": "build_request",
+  "title": "Add user sign-up / authentication flow",
+  "projectName": "Daily Productivity App",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-12",
+      "text": "Add an Internet Identity-based sign-up and login flow to the app. When a user is not authenticated, display a dedicated landing/sign-in screen (instead of the main app) with an 'Sign In / Sign Up with Internet Identity' button that triggers the Internet Identity authentication flow. On successful authentication, redirect the user to the Dashboard. Add a 'Sign Out' button in the sidebar so authenticated users can log out.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-6"
+        ],
+        "quotes": [
+          "Add sign up to that app"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Unauthenticated users see a sign-in/sign-up landing screen and cannot access app pages (Dashboard, Schedule, Streak, Timer).",
+        "The landing screen has a prominent 'Sign In / Sign Up with Internet Identity' button that initiates the Internet Identity flow.",
+        "After successful login, the user is redirected to the Dashboard and the full app is accessible.",
+        "A 'Sign Out' button is visible in the sidebar for authenticated users.",
+        "Clicking 'Sign Out' logs the user out and returns them to the landing/sign-in screen.",
+        "The landing/sign-in screen matches the app's existing premium dark-mode theme (glassmorphism cards, gold accents, navy background)."
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Gate all backend canister calls (getTasks, createTask, updateTask, deleteTask, markTaskComplete, getStreakData, recordActivity, getDailyQuote) so they are only made when a valid Internet Identity principal is available. Each call must be scoped to the authenticated user's principal so users only access their own data.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-6"
+        ],
+        "quotes": [
+          "Add sign up to that app"
+        ]
+      },
+      "acceptanceCriteria": [
+        "No backend calls are initiated until the user is authenticated.",
+        "All data-fetching React Query hooks check for an authenticated actor before executing.",
+        "Each user's tasks and streak data are isolated by their Internet Identity principal.",
+        "If the session expires, the app gracefully shows the sign-in screen rather than erroring."
+      ]
+    }
+  ],
+  "constraints": [
+    "Use only Internet Identity for authentication — no third-party auth providers.",
+    "Do not modify files under frontend/src/hooks/useInternetIdentity.ts or frontend/src/hooks/useActor.ts — compose the auth flow using these existing hooks.",
+    "Do not modify frontend/src/main.tsx directly; wrap auth-gating at the App or route level instead."
+  ],
+  "nonGoals": [
+    "Email/password registration or any non-Internet Identity authentication method.",
+    "User profile editing or account management beyond sign-in/sign-out.",
+    "Social login (Google, GitHub, Facebook, etc.).",
+    "Any changes to the existing task, streak, or quote data models."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}
